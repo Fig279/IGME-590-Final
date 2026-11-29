@@ -91,23 +91,96 @@ func AttemptPlaceItem():
 		heldItem = null
 		isHoldingItem = false
 
+# adds an item straight into the first free spot in the grid
+# returns false if there is no room, the caller decides what to do with the item then
+func AddItemToInventory(newItem: InventoryItem) -> bool:
+	if gridManager == null:
+		return false
+	
+	var spot : GridSpot = gridManager.FindFirstFreeSpot(newItem)
+	if spot == null:
+		return false
+	
+	# the item needs to be in the tree before the spot can take it
+	if newItem.get_parent() == null:
+		add_child(newItem)
+	
+	gridManager.PlaceItemInSpot(spot, newItem)
+	
+	# if the player is holding an item over the grid, recheck since spots may have just filled up
+	if heldItem != null and focusedSpot != null:
+		gridManager.CheckIfItemCanBePlaced(focusedSpot, heldItem)
+	
+	return true
+
 #region Ammo Handling
 func _spawn_starting_ammo() -> void:
 	if starting_ammo <= 0 or gridManager == null or gridManager.gridSpots.is_empty():
 		return
 	
+	var ammo_item := _create_ammo_item(starting_ammo)
+	gridManager.ManualPlaceItemInGrid(gridManager.gridSpots[0][0], ammo_item)
+	ammo_item.update_stack_display()
+
+# makes a new ammo stack, it still needs to be placed in the grid
+func _create_ammo_item(count: int) -> InventoryItem:
 	var ammo_item: InventoryItem = ITEM_SCENE.instantiate()
 	add_child(ammo_item)
 	ammo_item.is_ammo = true
-	ammo_item.stack_count = starting_ammo
+	ammo_item.stack_count = count
 	ammo_item.shapeCells = [Vector2i(0, 0)]
 	ammo_item.texture = AMMO_TEXTURE
 	ammo_item.custom_minimum_size = Vector2(gridManager.spotSize, gridManager.spotSize)
 	ammo_item.custom_maximum_size = Vector2(gridManager.spotSize, gridManager.spotSize)
 	ammo_item.size = Vector2(gridManager.spotSize, gridManager.spotSize)
-	
-	gridManager.ManualPlaceItemInGrid(gridManager.gridSpots[0][0], ammo_item)
 	ammo_item.update_stack_display()
+	return ammo_item
+
+# adds ammo to the inventory, topping off existing stacks first and then making new ones
+# returns how much ammo didn't fit
+func add_ammo(amount: int) -> int:
+	var remaining := amount
+	
+	# top off existing stacks first
+	for stack in _find_ammo_stacks():
+		remaining = stack.add_to_stack(remaining)
+		if remaining <= 0:
+			return 0
+	
+	# make new stacks for whatever is left over
+	while remaining > 0:
+		var newStack := _create_ammo_item(0)
+		
+		# no room for another stack, the rest stays out in the world
+		if not AddItemToInventory(newStack):
+			newStack.queue_free()
+			break
+		
+		remaining = newStack.add_to_stack(remaining)
+	
+	return remaining
+
+# finds every ammo stack that still has room for more
+func _find_ammo_stacks() -> Array[InventoryItem]:
+	var stacks: Array[InventoryItem] = []
+	
+	# Check held item first
+	if heldItem != null and heldItem.is_ammo and heldItem.stack_count < heldItem.max_stack:
+		stacks.append(heldItem)
+	
+	if gridManager == null:
+		return stacks
+	
+	# Scan grid spots for ammo stacks
+	for c in range(gridManager.gridSpots.size()):
+		for r in range(gridManager.gridSpots[c].size()):
+			var spot: GridSpot = gridManager.gridSpots[c][r]
+			if spot != null and spot.itemInside != null:
+				var item := spot.itemInside
+				if item.is_ammo and item.stack_count < item.max_stack and not stacks.has(item):
+					stacks.append(item)
+	
+	return stacks
 
 func has_ammo() -> bool:
 	return _find_ammo_item() != null

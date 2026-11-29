@@ -208,3 +208,39 @@ func RemoveItemFromGrid(item: InventoryItem) -> void:
 					gridSpots[spot.x][spot.y].itemInside = null
 	
 	item.queue_free()
+
+# returns the first spot (left to right, top to bottom) the item fits in, or null if there is no room
+func FindFirstFreeSpot(item: InventoryItem) -> GridSpot:
+	if gridSpots.is_empty():
+		return null
+	
+	for r in range(0, gridHeight):
+		for c in range(0, gridWidth):
+			if CanItemFit(gridSpots[c][r], item):
+				return gridSpots[c][r]
+	
+	return null
+
+# checks if every cell of the item would land on an existing, empty spot
+# unlike CheckIfItemCanBePlaced this doesn't touch the highlights or prospective spots
+func CanItemFit(anchorSpot: GridSpot, item: InventoryItem) -> bool:
+	for spot in FindNeededSpots(anchorSpot, item):
+		# check if this grid spot exists
+		if spot.x < 0 || spot.y < 0 || gridWidth - 1 < spot.x || gridHeight - 1 < spot.y:
+			return false
+		
+		# check if its empty
+		if gridSpots[spot.x][spot.y].itemInside != null:
+			return false
+	
+	return true
+
+# places the item in the grid without touching the highlights or the players focused spot
+# the item needs to already be in the scene tree
+func PlaceItemInSpot(anchorSpot: GridSpot, item: InventoryItem):
+	anchorSpot.AddItemAsChild(item)
+	item.anchorSpot = Vector2i(anchorSpot.column, anchorSpot.row)
+	
+	# tell all spots what item they are holding
+	for spot in FindNeededSpots(anchorSpot, item):
+		gridSpots[spot.x][spot.y].itemInside = item

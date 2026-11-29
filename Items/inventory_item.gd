@@ -7,6 +7,11 @@ class_name InventoryItem
 # grid spot that the top left of this item occupies
 var anchorSpot : Vector2i = Vector2i(-99, -99)
 
+# information carried over from the asset that dropped this item
+var element: Element = Element.new()
+var assetName: String
+var value: int
+
 @export var is_ammo: bool = false
 @export var stack_count: int = 1
 @export var max_stack: int = 99

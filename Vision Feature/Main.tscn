@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ok1ik5xtxs4p" path="res://Vision Feature/Prefabs/asset.tscn" id="3_impmk"]
 [ext_resource type="PackedScene" uid="uid://dnod4jmndt3f" path="res://Items/pickup_item.tscn" id="4_kk76q"]
 [ext_resource type="Script" uid="uid://cxeahpegwvslr" path="res://Vision Feature/Scripts/asset.gd" id="4_yki1d"]
+[ext_resource type="PackedScene" uid="uid://wwbjgkcl2bej" path="res://Items/ammo_pickup.tscn" id="5_qepfx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1jp0p"]
 
@@ -58,7 +59,7 @@ transform = Transform3D(40.2143, 0, 0, 0, 1, 0, 0, 0, 49.3424, -0.0272632, -0.01
 material_override = SubResource("StandardMaterial3D_bx7ya")
 mesh = SubResource("BoxMesh_lqecs")
 
-[node name="Character" parent="." unique_id=744799802 node_paths=PackedStringArray("pauseMenu") instance=ExtResource("2_qepfx")]
+[node name="Character" parent="." unique_id=744799802 node_paths=PackedStringArray("pauseMenu") groups=["player"] instance=ExtResource("2_qepfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0967979, 1.43269, -1.11977)
 pauseMenu = NodePath("../Inventory")
 
@@ -70,6 +71,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.538726, 1.79078, -12.8194)
 script = ExtResource("4_yki1d")
 reactionElement = 3
 drop_scene = ExtResource("4_kk76q")
+ammo_drop_scene = ExtResource("5_qepfx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder" unique_id=385853302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.228509, 0)
@@ -90,6 +92,7 @@ outline_size = 20
 [node name="Rectangle" type="StaticBody3D" parent="." unique_id=387297691]
 transform = Transform3D(2.69764, 0, 0, 0, 1, 0, 0, 0, 1, -4.25559, 1.79078, -7.41448)
 script = ExtResource("4_yki1d")
+ammo_drop_scene = ExtResource("5_qepfx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rectangle" unique_id=1411237525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.228509, 0)

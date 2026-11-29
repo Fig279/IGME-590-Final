@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dnod4jmndt3f"]
 
 [ext_resource type="Script" uid="uid://c3sqe628cx65s" path="res://pickup_item.gd" id="1_2vssv"]
+[ext_resource type="PackedScene" uid="uid://c3a48wyns5sby" path="res://Items/ItemScenes/inventory_elemental_item.tscn" id="2_ypqt7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fr8n6"]
 size = Vector3(0.4, 0.4, 0.4)
@@ -12,6 +13,7 @@ radius = 1.5385076
 
 [node name="pickup_item" type="RigidBody3D" unique_id=74040495]
 script = ExtResource("1_2vssv")
+inventory_item_scene = ExtResource("2_ypqt7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=372178129]
 shape = SubResource("BoxShape3D_fr8n6")
@@ -30,4 +32,3 @@ shape = SubResource("SphereShape3D_a672s")
 [node name="Label3D" type="Label3D" parent="." unique_id=1137469584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1135497, 0)
 billboard = 1
-text = "Element will display here"
