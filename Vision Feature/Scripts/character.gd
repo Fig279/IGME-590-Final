@@ -18,6 +18,7 @@ const bulletPrefab = preload("res://Vision Feature/Prefabs/bullet.tscn")
 var isPaused: bool = false
 
 signal toggle_paused(isPaused: bool)
+signal toggle_pause()
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -28,6 +29,7 @@ func _ready() -> void:
 	label.modulate.a = 0 # Make it invisible
 	
 	toggle_paused.connect(Global._on_character_toggle_paused)
+	toggle_pause.connect(Global._on_toggle_paused)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -68,6 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	# Toggle Pause when pause is pressed
 	if Input.is_action_just_pressed("pause"):
+		"""
 		pauseMenu.visible = !pauseMenu.visible 
 		isPaused = pauseMenu.visible
 		
@@ -79,7 +82,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# hide cursor if unpasuing
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		
+		"""
+		emit_signal("toggle_pause")
+		isPaused = pauseMenu.visible
 	
 	# if the player is paused, ignore other input
 	if isPaused:
@@ -122,3 +127,7 @@ func shoot_bullet(element: Element):
 	var newBullet = bulletPrefab.instantiate()
 	newBullet.set_values(element, -camera.global_basis.z, self.global_position + (-camera.global_basis.z * 1))
 	get_tree().current_scene.add_child(newBullet)
+
+
+func _on_toggle_paused(isPaused: bool) -> void:
+	pass # Replace with function body.

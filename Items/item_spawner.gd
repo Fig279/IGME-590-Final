@@ -19,5 +19,6 @@ func _on_elemental_spawner_press() -> void:
 		
 		#var newItem = inventoryItems[randi_range(0, inventoryItems.size() - 1)].instantiate()
 		var newItem = elementalItem.instantiate()
-		newItem.genetate_texture()
+		newItem.generate_shape_cell(77)
+		newItem.generate_texture()
 		playerManager.PickupSpawnedItem(newItem)

@@ -53,13 +53,10 @@ func RotateShapeCells():
 	
 # Create the texture for the item by putting multiple instances of the box image
 # based on the shapeCell
-func genetate_texture() -> void:
+func generate_texture() -> void:
 	# Setting up
 	var image: Image = preload("res://Items/Sprites/box.png").get_image()
 	var cellSize = 70
-	
-	# THIS IS WHERE YOU GENERATE THE SHAPE
-	shapeCells = generate_shape_cell(3)
 	
 	var numberOfCells = shapeCells.size()
 	var imageSize: Vector2 = get_image_size()
@@ -83,7 +80,8 @@ func genetate_texture() -> void:
 	# Make the new image with all the boxes the new texture
 	self.texture = ImageTexture.create_from_image(finalImage)
 
-func generate_shape_cell(number: int) -> Array[Vector2i]:
+# THIS IS WHERE YOU GENERATE THE SHAPE
+func generate_shape_cell(number: int) -> void:
 	var newShape: Array[Vector2i]
 	
 	match number:
@@ -102,11 +100,25 @@ func generate_shape_cell(number: int) -> Array[Vector2i]:
 			newShape.append(Vector2i(0, 0))
 			newShape.append(Vector2i(0, 1))
 			newShape.append(Vector2i(1, 1))
+		
+		# Big block
+		9:
+			for i in range(3):
+				for j in range(3):
+					newShape.append(Vector2i(i, j))
+		
+		# Even bigger block
+		77:
+			for i in range(11):
+				for j in range(7):
+					newShape.append(Vector2i(i, j))
+		
 		# Single cell
 		_: 
 			newShape.append(Vector2i(0, 0))
 	
-	return newShape
+	shapeCells = newShape
+	
 # Returns the size of new image based on the cell positioning.
 # Similar to how collision boxes are generated
 func get_image_size() -> Vector2:

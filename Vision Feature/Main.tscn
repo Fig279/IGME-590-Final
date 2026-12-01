@@ -167,3 +167,5 @@ expand_mode = 2
 
 [node name="Inventory" parent="." unique_id=2054121729 instance=ExtResource("1_kk76q")]
 visible = false
+
+[connection signal="toggle_paused" from="Character" to="Character" method="_on_toggle_paused"]

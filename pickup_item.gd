@@ -30,6 +30,7 @@ var _time: float = 0.0
 var _retryTime: float = 0.0
 var collected: bool = false # Stops the same pickup from being collected twice
 
+signal toggle_pause()
 
 
 func _ready() -> void:
@@ -47,6 +48,8 @@ func _ready() -> void:
 	pickup_area.monitoring = false
 	pickup_area.body_entered.connect(_on_body_entered)
 	get_tree().create_timer(pickup_delay).timeout.connect(_enable_pickup)
+	
+	toggle_pause.connect(Global._on_toggle_paused)
 
 # Creates the overlay material and hides the label
 # Safe to call more than once, anything that uses the overlay calls this first
@@ -149,6 +152,8 @@ func _on_body_entered(body: Node3D) -> void:
 	if collect(manager):
 		collected = true
 		queue_free()
+	else:
+		emit_signal("toggle_pause")
 
 # Adds the item to the players inventory, returns true if it was fully collected
 # AmmoPickup overrides this
@@ -161,7 +166,7 @@ func collect(manager: PlayerManagerInventory) -> bool:
 	
 	# Scenes without a texture build one in code (like the elemental item)
 	if item.texture == null:
-		item.genetate_texture()
+		item.generate_texture()
 	
 	# Keep the information from the asset this was dropped from
 	item.element.currentState = element.currentState
