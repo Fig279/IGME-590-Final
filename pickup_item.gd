@@ -173,6 +173,7 @@ func collect(manager: PlayerManagerInventory) -> bool:
 	
 	# Scenes without a texture build one in code (like the elemental item)
 	if item.texture == null:
+		item.generate_shape_cell(element.currentState)
 		item.generate_texture()
 
 	

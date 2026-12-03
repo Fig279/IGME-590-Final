@@ -82,41 +82,68 @@ func generate_texture() -> void:
 	
 	self.modulate = element.get_color()
 
-# THIS IS WHERE YOU GENERATE THE SHAPE
+## THIS IS WHERE YOU GENERATE THE SHAPE
+## The shape is based on the item's element
 func generate_shape_cell(number: int) -> void:
 	var newShape: Array[Vector2i]
 	
 	match number:
-		# Vertical line
+		# Short vertical line (Fire)
 		1:
 			newShape.append(Vector2i(0, 0))
 			newShape.append(Vector2i(0, 1))
 		
-		# Horizontal line
+		# Diagonal line (Water)
 		2:
 			newShape.append(Vector2i(0, 0))
-			newShape.append(Vector2i(1, 0))
+			newShape.append(Vector2i(1, 1))
 		
-		# L shape
+		# L shape (Ice)
 		3:
 			newShape.append(Vector2i(0, 0))
 			newShape.append(Vector2i(0, 1))
 			newShape.append(Vector2i(1, 1))
-			
 		
-		# Big block
+		# Long vertical line (Lighting)
+		4:
+			newShape.append(Vector2i(0, 0))
+			newShape.append(Vector2i(0, 1))
+			newShape.append(Vector2i(0, 2))
+		
+		# Cup shape (Wind)
+		5:
+			newShape.append(Vector2i(0, 0))
+			newShape.append(Vector2i(0, 1))
+			newShape.append(Vector2i(1, 1))
+			newShape.append(Vector2i(2, 1))
+			newShape.append(Vector2i(2, 0))
+		
+		# V shape (Plant)
+		6:
+			newShape.append(Vector2i(0, 0))
+			newShape.append(Vector2i(1, 1))
+			newShape.append(Vector2i(2, 0))
+		
+		# Block (Stone)
+		7:
+			newShape.append(Vector2i(0, 0))
+			newShape.append(Vector2i(1, 0))
+			newShape.append(Vector2i(0, 1))
+			newShape.append(Vector2i(1, 1))
+		
+		# Big block (Testing)
 		9:
 			for i in range(3):
 				for j in range(3):
 					newShape.append(Vector2i(i, j))
 		
-		# Even bigger block
+		# Even bigger block (Testing)
 		77:
 			for i in range(11):
 				for j in range(7):
 					newShape.append(Vector2i(i, j))
 		
-		# Single cell
+		# Single cell (Neutral)
 		_: 
 			newShape.append(Vector2i(0, 0))
 	
