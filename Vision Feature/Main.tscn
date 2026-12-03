@@ -67,6 +67,34 @@ pauseMenu = NodePath("../Inventory")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.60941, 1.79078, -12.8194)
 drop_scene = ExtResource("4_kk76q")
 
+[node name="Box2" parent="." unique_id=512399392 instance=ExtResource("3_impmk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.192003, 1.79078, 4.3879595)
+reactionElement = 2
+drop_scene = ExtResource("4_kk76q")
+
+[node name="Cylinder2" type="StaticBody3D" parent="." unique_id=227232417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.681946, 1.79078, -4.2846155)
+script = ExtResource("4_yki1d")
+reactionElement = 5
+drop_scene = ExtResource("4_kk76q")
+ammo_drop_scene = ExtResource("5_qepfx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder2" unique_id=71087150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.228509, 0)
+material_overlay = SubResource("StandardMaterial3D_lqecs")
+mesh = SubResource("CylinderMesh_1jp0p")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cylinder2" unique_id=653545846]
+shape = SubResource("CylinderShape3D_sv0ua")
+
+[node name="Label3D" type="Label3D" parent="Cylinder2" unique_id=1550325144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55584, 0)
+billboard = 1
+text = "Element will display here"
+font_size = 100
+outline_size = 20
+
 [node name="Cylinder" type="StaticBody3D" parent="." unique_id=729828226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.538726, 1.79078, -12.8194)
 script = ExtResource("4_yki1d")
@@ -93,6 +121,7 @@ outline_size = 20
 [node name="Rectangle" type="StaticBody3D" parent="." unique_id=387297691]
 transform = Transform3D(2.69764, 0, 0, 0, 1, 0, 0, 0, 1, -4.25559, 1.79078, -7.41448)
 script = ExtResource("4_yki1d")
+reactionElement = 4
 drop_scene = ExtResource("4_kk76q")
 ammo_drop_scene = ExtResource("5_qepfx")
 
@@ -112,6 +141,35 @@ billboard = 1
 text = "Element will display here"
 font_size = 100
 outline_size = 20
+
+[node name="Rectangle2" type="StaticBody3D" parent="." unique_id=2071434475]
+transform = Transform3D(1.6471192, 0, -0.7919563, 0, 1, 0, 2.1364129, 0, 0.6105778, -4.25559, 1.79078, 2.6941032)
+script = ExtResource("4_yki1d")
+reactionElement = 6
+drop_scene = ExtResource("4_kk76q")
+ammo_drop_scene = ExtResource("5_qepfx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rectangle2" unique_id=1442437527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.228509, 0)
+material_overlay = SubResource("StandardMaterial3D_sv0ua")
+mesh = SubResource("BoxMesh_ffy6a")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rectangle2" unique_id=1571858208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.232266, 0)
+shape = SubResource("BoxShape3D_sv0ua")
+
+[node name="Label3D" type="Label3D" parent="Rectangle2" unique_id=2259548]
+transform = Transform3D(0.45155, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3023, 0)
+billboard = 1
+text = "Element will display here"
+font_size = 100
+outline_size = 20
+
+[node name="Box3" parent="." unique_id=945290509 instance=ExtResource("3_impmk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.043581, 1.79078, -15.180253)
+reactionElement = 7
+drop_scene = ExtResource("4_kk76q")
 
 [node name="Control" type="Control" parent="." unique_id=517210147]
 layout_mode = 3

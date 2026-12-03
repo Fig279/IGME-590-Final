@@ -24,6 +24,7 @@ var label: Label3D # Label that contains the asset's information
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	element.currentState = randi_range(0, 7) # Randomize element
+	reactionElement = element.currentState
 	
 	# Initialize the information and making it invisible
 	assetName = name
@@ -67,6 +68,10 @@ func change_element(newElement: Element):
 	# if we just changed to reaction element, react by breaking
 	if reactionElement == element.currentState:
 		break_object()
+	
+	# Change reaction element afterward so it doesn't immediately break
+	reactionElement = element.currentState
+
 	
 # Update the material and label information
 func update_information():
