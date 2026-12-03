@@ -79,6 +79,8 @@ func generate_texture() -> void:
 	
 	# Make the new image with all the boxes the new texture
 	self.texture = ImageTexture.create_from_image(finalImage)
+	
+	self.modulate = element.get_color()
 
 # THIS IS WHERE YOU GENERATE THE SHAPE
 func generate_shape_cell(number: int) -> void:
@@ -100,6 +102,7 @@ func generate_shape_cell(number: int) -> void:
 			newShape.append(Vector2i(0, 0))
 			newShape.append(Vector2i(0, 1))
 			newShape.append(Vector2i(1, 1))
+			
 		
 		# Big block
 		9:

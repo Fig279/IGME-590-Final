@@ -166,21 +166,22 @@ func collect(manager: PlayerManagerInventory) -> bool:
 
 	var item := inventory_item_scene.instantiate() as InventoryItem
 	
-	# Scenes without a texture build one in code (like the elemental item)
-	if item.texture == null:
-		item.generate_texture()
-	
 	# Keep the information from the asset this was dropped from
 	item.element.currentState = element.currentState
 	item.assetName = assetName
 	item.value = value
+	
+	# Scenes without a texture build one in code (like the elemental item)
+	if item.texture == null:
+		item.generate_texture()
+
 	
 	# No room in the inventory, throw the item away and keep this pickup in the world
 	if not manager.AddItemToInventory(item):
 		# item.queue_free()
 		pickup_area.get_node("CollisionShape3D").set_deferred("disabled", true)
 		emit_signal("toggle_pause")
-		manager.PickupSpawnedItem(item)
+		#manager.PickupSpawnedItem(item)
 		
 		return false
 	
