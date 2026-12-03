@@ -83,8 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		"""
-		emit_signal("toggle_pause")
-		isPaused = pauseMenu.visible
+		#emit_signal("toggle_pause")
+		#isPaused = pauseMenu.visible
 	
 	# if the player is paused, ignore other input
 	if isPaused:

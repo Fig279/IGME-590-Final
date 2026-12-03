@@ -19,6 +19,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("vision") and !isPaused:
 		vision = !vision
 		label.text = "Vision: %s" % vision
+	
+	if Input.is_action_just_pressed("pause"):
+		_on_toggle_paused()
 
 
 func _on_character_toggle_paused(_isPaused: bool) -> void:
@@ -30,6 +33,7 @@ func _on_toggle_paused() -> void:
 	isPaused = pauseMenu.visible
 	
 	player.isPaused = isPaused
+	
 	# show cursor if pausing
 	if isPaused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

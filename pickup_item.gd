@@ -153,7 +153,9 @@ func _on_body_entered(body: Node3D) -> void:
 		collected = true
 		queue_free()
 	else:
-		emit_signal("toggle_pause")
+		#emit_signal("toggle_pause")
+		pickup_area.monitoring = false
+		pass
 
 # Adds the item to the players inventory, returns true if it was fully collected
 # AmmoPickup overrides this
@@ -175,7 +177,11 @@ func collect(manager: PlayerManagerInventory) -> bool:
 	
 	# No room in the inventory, throw the item away and keep this pickup in the world
 	if not manager.AddItemToInventory(item):
-		item.queue_free()
+		# item.queue_free()
+		pickup_area.get_node("CollisionShape3D").set_deferred("disabled", true)
+		emit_signal("toggle_pause")
+		manager.PickupSpawnedItem(item)
+		
 		return false
 	
 	return true

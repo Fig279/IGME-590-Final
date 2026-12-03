@@ -65,6 +65,7 @@ pauseMenu = NodePath("../Inventory")
 
 [node name="Box" parent="." unique_id=1086998238 instance=ExtResource("3_impmk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.60941, 1.79078, -12.8194)
+drop_scene = ExtResource("4_kk76q")
 
 [node name="Cylinder" type="StaticBody3D" parent="." unique_id=729828226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.538726, 1.79078, -12.8194)
@@ -92,6 +93,7 @@ outline_size = 20
 [node name="Rectangle" type="StaticBody3D" parent="." unique_id=387297691]
 transform = Transform3D(2.69764, 0, 0, 0, 1, 0, 0, 0, 1, -4.25559, 1.79078, -7.41448)
 script = ExtResource("4_yki1d")
+drop_scene = ExtResource("4_kk76q")
 ammo_drop_scene = ExtResource("5_qepfx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rectangle" unique_id=1411237525]
